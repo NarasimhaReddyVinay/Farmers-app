@@ -1,0 +1,178 @@
+package com.project.farmingapp.view.introscreen
+
+import android.content.Context
+import android.content.Intent
+import androidx.appcompat.app.AppCompatActivity
+import android.os.Bundle
+import android.util.Log
+import android.view.ViewGroup
+import android.widget.ImageView
+import android.widget.LinearLayout
+import androidx.core.content.ContextCompat
+import androidx.core.view.get
+import androidx.viewpager2.widget.ViewPager2
+import com.project.farmingapp.R
+import com.project.farmingapp.adapter.IntroAdapter
+import com.project.farmingapp.model.data.IntroData
+import com.project.farmingapp.view.auth.LoginActivity
+import com.project.farmingapp.databinding.ActivityIntroBinding
+
+class IntroActivity : AppCompatActivity() {
+
+    private val introSliderAdapter = IntroAdapter(
+        listOf(
+            IntroData(
+                "Welcome to the\n\bFarming App\b",
+                "Best Guide and Helper for any Farmer. Provides various features at one place!",
+                R.drawable.intro_first
+            ),
+            IntroData(
+                "Read Articles",
+                "Read Online articles related to Farming Concepts, Technologies and other useful knowledge.",
+                R.drawable.intro_read
+            ),
+            IntroData(
+                "Share Knowledge",
+                "Social Media let's you share knowledge with other farmers!\nCreate your own posts using Image/Video/Texts.",
+                R.drawable.intro_share
+            ),
+            IntroData(
+                "E-Commerce",
+                "Buy / Sell Agriculture related products & Manage your Cart Online",
+                R.drawable.intro_ecomm
+            ),
+            IntroData(
+                "Weather Forecast",
+                "Get Notified for Daily Weather Conditions. 24x7 Data",
+                R.drawable.intro_weather
+            ),
+            IntroData(
+                "APMC Statistics",
+                "Get updates APMC Pricing and Commidity details everyday.",
+                R.drawable.intro_statistics
+            ),
+            IntroData(
+                "Let's Grow Together",
+                "- Farming App",
+                R.drawable.intro_help
+            )
+
+        )
+    )
+
+    private lateinit var binding: ActivityIntroBinding
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        binding = ActivityIntroBinding.inflate(layoutInflater)
+        setContentView(binding.root)
+
+        binding.sliderViewPager.adapter = introSliderAdapter
+        setupIndicators()
+        setCurrentIndicator(0)
+        binding.sliderViewPager.registerOnPageChangeCallback(object :
+            ViewPager2.OnPageChangeCallback() {
+            override fun onPageSelected(position: Int) {
+                super.onPageSelected(position)
+                setCurrentIndicator(position)
+            }
+        })
+
+        if(binding.sliderViewPager.currentItem + 1 == introSliderAdapter.itemCount){
+            Log.d("IntroActivity", binding.sliderViewPager.currentItem.toString())
+            Log.d("IntroActivity", introSliderAdapter.itemCount.toString())
+            binding.nextBtn.text = "Get Started"
+        } else{
+            binding.nextBtn.text = "Next"
+        }
+
+        binding.nextBtn.setOnClickListener {
+            if (binding.sliderViewPager.currentItem + 1 < introSliderAdapter.itemCount) {
+                binding.sliderViewPager.currentItem += 1
+                binding.nextBtn.text = "Next"
+                if(binding.sliderViewPager.currentItem + 1 == introSliderAdapter.itemCount){
+                    Log.d("IntroActivity", binding.sliderViewPager.currentItem.toString())
+                    Log.d("IntroActivity", introSliderAdapter.itemCount.toString())
+                    binding.nextBtn.text = "Get Started"
+                }
+            } else {
+
+                Intent(this, LoginActivity::class.java).also {
+                    startActivity(it)
+                }
+                val sharedPreferences = getSharedPreferences("MyPrefs", Context.MODE_PRIVATE)
+                val editor = sharedPreferences.edit()
+                editor.putBoolean("firstTime", false)
+                editor.apply()
+                finish()
+            }
+        }
+        binding.skipIntro.setOnClickListener {
+            Intent(this, LoginActivity::class.java).also {
+                startActivity(it)
+            }
+            val sharedPreferences = getSharedPreferences("MyPrefs", Context.MODE_PRIVATE)
+            val editor = sharedPreferences.edit()
+            editor.putBoolean("firstTime", false)
+            editor.apply()
+            finish()
+        }
+    }
+
+    private fun setupIndicators() {
+        val indicators = arrayOfNulls<ImageView>(introSliderAdapter.itemCount)
+        val layoutParams: LinearLayout.LayoutParams =
+            LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT
+            )
+        layoutParams.setMargins(8, 0, 8, 0)
+
+        for (i in indicators.indices) {
+            indicators[i] = ImageView(applicationContext)
+            indicators[i]?.apply {
+                setImageDrawable(
+                    ContextCompat.getDrawable(
+                        applicationContext,
+                        R.drawable.indicator_inactive
+                    )
+                )
+                this.layoutParams = layoutParams
+            }
+
+            binding.sliderballsContainer.addView(indicators[i])
+
+
+        }
+
+    }
+
+    private fun setCurrentIndicator(index: Int) {
+        val childCount = binding.sliderballsContainer.childCount
+        for (i in 0 until childCount) {
+            val imageView = binding.sliderballsContainer.get(i) as ImageView
+            if (i == index) {
+                imageView.setImageDrawable(
+                    ContextCompat.getDrawable(
+                        applicationContext,
+                        R.drawable.indicator_active
+                    )
+                )
+            } else {
+                imageView.setImageDrawable(
+                    ContextCompat.getDrawable(
+                        applicationContext,
+                        R.drawable.indicator_inactive
+                    )
+                )
+            }
+        }
+
+        if(index == introSliderAdapter.itemCount - 1){
+            binding.nextBtn.text = "Get Started"
+        } else{
+            binding.nextBtn.text = "Next"
+
+        }
+    }
+}
