@@ -26,20 +26,7 @@ import com.project.farmingapp.viewmodel.EcommViewModel
 import com.project.farmingapp.viewmodel.WeatherViewModel
 import com.project.farmingapp.databinding.FragmentDashboardBinding
 
-
-// TODO: Rename parameter arguments, choose names that match
-// the fragment initialization parameters, e.g. ARG_ITEM_NUMBER
-private const val ARG_PARAM1 = "param1"
-private const val ARG_PARAM2 = "param2"
-
-/**
- * A simple [Fragment] subclass.
- * Use the [dashboardFragment.newInstance] factory method to
- * create an instance of this fragment.
- */
-@Suppress("ClassName")
-class dashboardFragment : Fragment(), CellClickListener {
-    // TODO: Rename and change types of parameters
+class DashboardFragment : Fragment(), CellClickListener {
     private var param1: String? = null
     private var param2: String? = null
     lateinit var weatherFragment: WeatherFragment
@@ -65,7 +52,6 @@ class dashboardFragment : Fragment(), CellClickListener {
 
         viewModel2 = ViewModelProviders.of(requireActivity())
             .get<EcommViewModel>(EcommViewModel::class.java)
-
 
         viewModel2.loadAllEcommItems()
     }
@@ -106,7 +92,6 @@ class dashboardFragment : Fragment(), CellClickListener {
                 GridLayoutManager(requireActivity().applicationContext, 2)
         })
 
-        // Inflate the layout for this fragment
         return binding.root
     }
 
@@ -165,18 +150,12 @@ class dashboardFragment : Fragment(), CellClickListener {
     }
 
     companion object {
-        /**
-         * Use this factory method to create a new instance of
-         * this fragment using the provided parameters.
-         *
-         * @param param1 Parameter 1.
-         * @param param2 Parameter 2.
-         * @return A new instance of fragment dashboardFragment.
-         */
-        // TODO: Rename and change types and number of parameters
+        private const val ARG_PARAM1 = "param1"
+        private const val ARG_PARAM2 = "param2"
+
         @JvmStatic
         fun newInstance(param1: String, param2: String) =
-            dashboardFragment().apply {
+            DashboardFragment().apply {
                 arguments = Bundle().apply {
                     putString(ARG_PARAM1, param1)
                     putString(ARG_PARAM2, param2)

@@ -62,7 +62,7 @@ class DashboardActivity : AppCompatActivity(), NavigationView.OnNavigationItemSe
     lateinit var cartFragment: CartFragment
     lateinit var ecommerceItemFragment: EcommerceItemFragment
     lateinit var paymentFragment: PaymentFragment
-    lateinit var dashboardFragment: dashboardFragment
+    lateinit var dashboardFragment: DashboardFragment
     lateinit var ecommerceFragment: EcommerceFragment
     lateinit var weatherFragment: WeatherFragment
     lateinit var navController: NavController
@@ -81,8 +81,8 @@ class DashboardActivity : AppCompatActivity(), NavigationView.OnNavigationItemSe
     private lateinit var binding: ActivityDashboardBinding
 
 
-    val firebaseFireStore = FirebaseFirestore.getInstance()
-    val firebaseAuth = FirebaseAuth.getInstance()
+    val firebaseFireStore: FirebaseFirestore = FirebaseFirestore.getInstance()
+    val firebaseAuth: FirebaseAuth = FirebaseAuth.getInstance()
     var userName = ""
     var data: WeatherRootList? = null
     var firstTime: Boolean? = null
@@ -106,10 +106,10 @@ class DashboardActivity : AppCompatActivity(), NavigationView.OnNavigationItemSe
         toggle.syncState()
 
          weatherViewModel = ViewModelProviders.of(this)
-            .get<WeatherViewModel>(WeatherViewModel::class.java)
+            .get(WeatherViewModel::class.java)
 
         viewModel2 = ViewModelProviders.of(this)
-            .get<UserProfilePostsViewModel>(UserProfilePostsViewModel::class.java)
+            .get(UserProfilePostsViewModel::class.java)
 //        viewModel2.getAllPosts(firebaseAuth.currentUser!!.email.toString())
 
         mGoogleApiClient = GoogleApiClient.Builder(this)
@@ -159,7 +159,7 @@ class DashboardActivity : AppCompatActivity(), NavigationView.OnNavigationItemSe
         supportActionBar?.title = "Farming App"
 
         ecommerceItemFragment=EcommerceItemFragment()
-        dashboardFragment = dashboardFragment()
+        dashboardFragment = DashboardFragment()
         weatherFragment = WeatherFragment()
 
         supportFragmentManager
